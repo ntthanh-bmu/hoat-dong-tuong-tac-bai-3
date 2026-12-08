@@ -710,7 +710,7 @@ $("check-order").addEventListener("click",function(){
     showFeedback("fb-order",false,"<p>Đúng "+correctCount+"/6 vị trí. Các vị trí đúng đã được khóa lại; các vị trí tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần). Gợi ý: Xem lại mục 3.1.4.1 và 3.1.7 — cơ chế gây độc và điều trị ngộ độc CO.</p>");
     $("reset-order").disabled=false;
   }else{
-    showFeedback("fb-order",false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correctCount+"/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này. Nguồn: mục 3.1.4.1 (Cơ chế gây độc), 3.1.6 (Triệu chứng ngộ độc) và 3.1.7 (Điều trị).</p>");
+    showFeedback("fb-order",false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correctCount+"/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.</p>");
     buildDiagram();
     $("diagram-box").classList.add("show");
     $("restart-order").style.display="";
