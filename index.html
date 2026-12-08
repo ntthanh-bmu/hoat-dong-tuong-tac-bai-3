@@ -267,15 +267,15 @@ section.activity.locked .lock-note{display:block}
 
   <!-- ================= HĐ1 ================= -->
   <section class="activity" id="hd1" aria-labelledby="hd1-title">
-    <h2><span class="tag">Hoạt động 1</span><span id="hd1-title">Nối tính chất và liều độc với chất độc khí</span></h2>
+    <h2><span class="tag">Hoạt động 1</span><span id="hd1-title">Nối tính chất và cơ chế gây độc với chất độc khí</span></h2>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Hãy kéo thả mỗi thẻ vào đúng ngăn của nó. Vòng A: nối tính chất với chất độc khí. Vòng B: nối nồng độ với chất độc khí và ý nghĩa của nồng độ đó.</p>
+      <p>Hãy kéo thả mỗi thẻ vào đúng ngăn của nó. Vòng A: kéo thả các thẻ tính chất của chất độc khí trong bảng dưới đây vào ô chất khí độc phù hợp. Vòng B: nối cơ chế gây độc với đúng nhóm chất độc khí (CO hoặc NOx).</p>
     </div>
     <p class="lo-line">Kéo–thả thẻ vào ngăn trên máy tính, hoặc chạm vào thẻ rồi chạm vào ngăn trên điện thoại. Thẻ đặt sai vẫn ở lại trong ngăn — bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần.</p>
     <p class="score-line" id="hd1-score" aria-live="polite">Đã đúng 0/14</p>
 
-    <h3 class="round-title">Vòng A — Nối tính chất với chất độc khí</h3>
+    <h3 class="round-title">Vòng A — Kéo thả các thẻ tính chất của chất độc khí trong bảng dưới đây vào ô chất khí độc phù hợp</h3>
     <p class="round-note">8 thẻ → 4 ngăn.</p>
     <div class="pool" id="pool-a" aria-label="Ngân hàng thẻ vòng A">
       <p class="pool-label">Ngân hàng thẻ</p>
@@ -289,8 +289,8 @@ section.activity.locked .lock-note{display:block}
     <div class="feedback" id="fb-a" role="status"></div>
     <div class="feedback" id="key-a" role="status"></div>
 
-    <h3 class="round-title">Vòng B — Nối nồng độ với chất độc khí</h3>
-    <p class="round-note">6 thẻ → 3 ngăn. Trong ngân hàng thẻ có 2 thẻ gây nhiễu không thuộc ngăn nào — hãy để chúng lại trong ngân hàng thẻ.</p>
+    <h3 class="round-title">Vòng B — Nối cơ chế gây độc với chất độc khí</h3>
+    <p class="round-note">6 thẻ → 2 ngăn.</p>
     <div class="pool" id="pool-b" aria-label="Ngân hàng thẻ vòng B">
       <p class="pool-label">Ngân hàng thẻ</p>
       <div class="chips" id="chips-b"></div>
@@ -330,11 +330,11 @@ section.activity.locked .lock-note{display:block}
 
   <!-- ================= HĐ3 ================= -->
   <section class="activity locked" id="hd3" aria-labelledby="hd3-title">
-    <h2><span class="tag">Hoạt động 3</span><span id="hd3-title">Ca trực cấp cứu</span></h2>
+    <h2><span class="tag">Hoạt động 3</span><span id="hd3-title">Chọn phương án điều trị ngộ độc chất độc khí</span></h2>
     <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ2 (sắp xếp đúng 6/6).</p>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Hãy chọn phương án đúng cho 3 quyết định của mỗi ca — bạn là dược sĩ trực cấp cứu, hai bệnh nhân được đưa vào cùng một đêm, một ca ngộ độc CO và một ca ngộ độc NOx.</p>
+      <p>Hãy chọn phương án đúng cho 3 quyết định của mỗi ca — hai bệnh nhân được đưa vào cùng một đêm, một ca ngộ độc CO và một ca ngộ độc NOx.</p>
     </div>
     <p class="lo-line">Chọn một phương án cho mỗi quyết định rồi bấm “Kiểm tra quyết định”, sau đó viết 1–2 câu giải thích. Mỗi quyết định chỉ được thử 2 lần: chọn sai lần 1 sẽ hiện gợi ý để chọn lại; chọn sai lần 2 sẽ hiện đáp án gợi ý đầy đủ và quyết định đó bị khóa, không được tính điểm. Khi chọn đúng, đáp án gợi ý đầy đủ hiện ra để đối chiếu với phần giải thích của bạn. Các tình huống đều là giả định.</p>
     <div id="cases"></div>
@@ -376,21 +376,18 @@ var ROUNDS={
   b:{
     zones:[
       {id:"CO",label:"Carbon monoxid (CO)"},
-      {id:"NO",label:"Nitrogen monoxid (NO)"},
-      {id:"NO2",label:"Nitrogen dioxid (NO2)"}
+      {id:"NOX",label:"Nitrogen oxyd (NOx)"}
     ],
     chips:[
-      {id:"b1",zone:"CO",text:"1000 ppm (0,1%) — gây nhiều triệu chứng nặng dẫn đến tử vong"},
-      {id:"b2",zone:"CO",text:"1200 ppm (0,12%) — nồng độ nguy hiểm ngay (IDLH)"},
-      {id:"b3",zone:"NO",text:"25 ppm (31 mg/m³) — giới hạn tiếp xúc nơi làm việc"},
-      {id:"b4",zone:"NO",text:"100 ppm — nồng độ nguy hiểm ngay"},
-      {id:"b5",zone:"NO2",text:"3 ppm (5,6 mg/m³) — giới hạn tiếp xúc nơi làm việc"},
-      {id:"b6",zone:"NO2",text:"20 ppm — nồng độ nguy hiểm ngay"},
-      {id:"bx1",zone:null,text:"25 ppm — giới hạn của CO và NO"},
-      {id:"bx2",zone:null,text:"Nitrogen trioxid (N2O3)"}
+      {id:"b1",zone:"CO",text:"Kết hợp với hemoglobin tạo HbCO rất bền, làm mất khả năng vận chuyển oxy"},
+      {id:"b2",zone:"CO",text:"Kết hợp với cytochrom oxydase, ức chế hô hấp tế bào"},
+      {id:"b3",zone:"CO",text:"Kết hợp với myoglobin, làm giảm sử dụng oxy, suy giảm co cơ tim"},
+      {id:"b4",zone:"NOX",text:"Biến đổi thành HNO3 và HNO2 ở đường khí ngoại biên, phá hủy tế bào phổi"},
+      {id:"b5",zone:"NOX",text:"Tạo gốc tự do, oxy hóa protein và peroxid hóa lipid, hủy hoại màng tế bào"},
+      {id:"b6",zone:"NOX",text:"Oxy hóa hemoglobin thành methemoglobin (MetHb)"}
     ],
-    goodText:"Đúng 6/6. Học theo cặp “nồng độ – ý nghĩa”: CO 25/1000/1200 ppm; NO 25/100 ppm; NO2 3/20 ppm.",
-    badHint:"Ôn lại liều độc của carbon monoxid, nitrogen monoxid và nitrogen dioxid: giới hạn tiếp xúc nơi làm việc và nồng độ nguy hiểm ngay.",
+    goodText:"Đúng 6/6. Phân biệt bằng đích tác động: CO gắn vào hemoglobin, cytochrom oxydase và myoglobin; NOx hủy hoại phổi và tạo methemoglobin.",
+    badHint:"Ôn lại cơ chế gây độc của carbon monoxid và nitrogen oxyd.",
     total:6
   }
 };
@@ -409,14 +406,12 @@ var HINTS_HD1 = {
     a8: "Ôn lại tính chất chung của nitrogen oxyd: không cháy nhưng thúc đẩy sự cháy của nhiên liệu dễ cháy khác."
   },
   b: {
-    b1: "Ôn lại liều độc của carbon monoxid: nồng độ gây nhiều triệu chứng nặng dẫn đến tử vong.",
-    b2: "Ôn lại liều độc của carbon monoxid: nồng độ nguy hiểm ngay.",
-    b3: "Ôn lại liều độc của nitrogen monoxid: giới hạn tiếp xúc nơi làm việc.",
-    b4: "Ôn lại liều độc của nitrogen monoxid: nồng độ nguy hiểm ngay.",
-    b5: "Ôn lại liều độc của nitrogen dioxid: giới hạn tiếp xúc nơi làm việc.",
-    b6: "Ôn lại liều độc của nitrogen dioxid: nồng độ nguy hiểm ngay.",
-    bx1: "Ôn lại liều độc của carbon monoxid và nitrogen monoxid: so sánh giới hạn tiếp xúc nơi làm việc của hai chất khí này.",
-    bx2: "Ôn lại các chất khí trong nhóm nitrogen oxyd: nitrogen trioxid thuộc nhóm chung, không phải nitrogen monoxid hay nitrogen dioxid."
+    b1: "Ôn lại cơ chế gây độc của carbon monoxid: CO kết hợp với hemoglobin tạo HbCO rất bền.",
+    b2: "Ôn lại cơ chế gây độc của carbon monoxid: CO kết hợp với cytochrom oxydase.",
+    b3: "Ôn lại cơ chế gây độc của carbon monoxid: CO kết hợp với myoglobin.",
+    b4: "Ôn lại cơ chế gây độc của nitrogen oxyd: biến đổi thành HNO3 và HNO2 ở đường khí ngoại biên.",
+    b5: "Ôn lại cơ chế gây độc của nitrogen oxyd: tạo gốc tự do, hủy hoại màng tế bào.",
+    b6: "Ôn lại cơ chế gây độc của nitrogen oxyd: oxy hóa hemoglobin thành methemoglobin."
   }
 };
 var HINTS_HD2 = {
