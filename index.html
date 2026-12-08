@@ -132,6 +132,12 @@ h3.round-title:first-of-type{margin-top:4px}
 .feedback.bad{background:var(--blood-soft);border:1.5px solid var(--blood)}
 .feedback p{margin:0}
 .feedback p+p{margin-top:6px}
+.hint-box{border:1.5px solid var(--smoke);background:var(--smoke-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px}
+.hint-box p{margin:0 0 6px}
+.hint-box ul{margin:0;padding-left:20px}
+.hint-box li+li{margin-top:4px}
+.retry-reminder{border:1.5px solid var(--warn);background:var(--smoke-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px;font-weight:600}
+.retry-reminder p{margin:0}
 
 /* ---------- HĐ2 ordering ---------- */
 .order-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -177,6 +183,9 @@ h3.round-title:first-of-type{margin-top:4px}
 .opt .letter{font-weight:700;color:var(--smoke);margin-right:6px}
 .opt.wrong{border-color:var(--blood);background:var(--blood-soft)}
 .opt.correct{border-color:var(--ok);background:var(--ok-soft);font-weight:600;cursor:default}
+.opt.selected{border-color:var(--smoke);background:var(--smoke-pale);outline:2px solid var(--smoke);outline-offset:1px;font-weight:600}
+.attempts{font-size:13px;color:var(--ink-soft);margin-top:8px;display:none}
+.attempts.show{display:block}
 .opt:disabled{cursor:default;opacity:.85}
 .opt.correct:disabled{opacity:1}
 .hint{display:none;margin-top:10px;font-size:13.5px;color:var(--warn);background:transparent;border-left:3px solid var(--warn);padding:6px 10px}
@@ -261,7 +270,7 @@ section.activity.locked .lock-note{display:block}
     <h2><span class="tag">Hoạt động 1</span><span id="hd1-title">Nối tính chất và liều độc với chất độc khí</span></h2>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Nối mỗi thẻ với đúng ngăn của nó. Vòng A: nối tính chất với chất độc khí. Vòng B: nối nồng độ với chất độc khí và ý nghĩa của nồng độ đó.</p>
+      <p>Hãy kéo thả mỗi thẻ vào đúng ngăn của nó. Vòng A: nối tính chất với chất độc khí. Vòng B: nối nồng độ với chất độc khí và ý nghĩa của nồng độ đó.</p>
     </div>
     <p class="lo-line">Kéo–thả thẻ vào ngăn trên máy tính, hoặc chạm vào thẻ rồi chạm vào ngăn trên điện thoại. Thẻ đặt sai vẫn ở lại trong ngăn — bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần.</p>
     <p class="score-line" id="hd1-score" aria-live="polite">Đã đúng 0/14</p>
@@ -276,7 +285,6 @@ section.activity.locked .lock-note{display:block}
     <div class="btn-row">
       <button type="button" class="btn" id="check-a">Kiểm tra</button>
       <button type="button" class="btn secondary" id="reset-a" disabled>Làm lại</button>
-      <button type="button" class="btn secondary" id="restart-a" style="display:none">Bắt đầu lại từ đầu</button>
     </div>
     <div class="feedback" id="fb-a" role="status"></div>
     <div class="feedback" id="key-a" role="status"></div>
@@ -291,7 +299,6 @@ section.activity.locked .lock-note{display:block}
     <div class="btn-row">
       <button type="button" class="btn" id="check-b">Kiểm tra</button>
       <button type="button" class="btn secondary" id="reset-b" disabled>Làm lại</button>
-      <button type="button" class="btn secondary" id="restart-b" style="display:none">Bắt đầu lại từ đầu</button>
     </div>
     <div class="feedback" id="fb-b" role="status"></div>
     <div class="feedback" id="key-b" role="status"></div>
@@ -303,14 +310,13 @@ section.activity.locked .lock-note{display:block}
     <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ1 (nối đúng 14/14 thẻ).</p>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Sắp xếp 6 thẻ dưới đây theo đúng trình tự diễn tiến của một ca ngộ độc CO — từ lúc hít phải khí độc đến lúc được điều trị.</p>
+      <p>Hãy sắp xếp 6 thẻ dưới đây theo đúng trình tự diễn tiến của một ca ngộ độc CO — từ lúc hít phải khí độc đến lúc được điều trị.</p>
     </div>
     <p class="lo-line">Kéo thẻ để đổi thứ tự, hoặc dùng nút ▲ ▼ ở mỗi thẻ trên điện thoại.</p>
     <ol class="order-list" id="order-list"></ol>
     <div class="btn-row">
       <button type="button" class="btn" id="check-order">Kiểm tra thứ tự</button>
       <button type="button" class="btn secondary" id="reset-order" disabled>Làm lại</button>
-      <button type="button" class="btn secondary" id="restart-order" style="display:none">Bắt đầu lại từ đầu</button>
     </div>
     <div class="feedback" id="fb-order" role="status"></div>
     <div class="diagram-box" id="diagram-box">
@@ -328,9 +334,9 @@ section.activity.locked .lock-note{display:block}
     <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ2 (sắp xếp đúng 6/6).</p>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Bạn là dược sĩ trực cấp cứu. Hai bệnh nhân được đưa vào cùng một đêm — một ca ngộ độc CO, một ca ngộ độc NOx. Hãy trả lời 3 quyết định cho mỗi ca.</p>
+      <p>Hãy chọn phương án đúng cho 3 quyết định của mỗi ca — bạn là dược sĩ trực cấp cứu, hai bệnh nhân được đưa vào cùng một đêm, một ca ngộ độc CO và một ca ngộ độc NOx.</p>
     </div>
-    <p class="lo-line">Chọn một phương án cho mỗi quyết định rồi viết 1–2 câu giải thích. Chọn sai được thử lại; sau lần sai thứ nhất sẽ hiện gợi ý. Khi chọn đúng, đáp án gợi ý đầy đủ hiện ra để đối chiếu với phần giải thích của bạn. Các tình huống đều là giả định.</p>
+    <p class="lo-line">Chọn một phương án cho mỗi quyết định rồi bấm “Kiểm tra quyết định”, sau đó viết 1–2 câu giải thích. Mỗi quyết định chỉ được thử 2 lần: chọn sai lần 1 sẽ hiện gợi ý để chọn lại; chọn sai lần 2 sẽ hiện đáp án gợi ý đầy đủ và quyết định đó bị khóa, không được tính điểm. Khi chọn đúng, đáp án gợi ý đầy đủ hiện ra để đối chiếu với phần giải thích của bạn. Các tình huống đều là giả định.</p>
     <div id="cases"></div>
     <p class="criteria">Tiêu chí chấm phần giải thích viết tay: đúng quyết định (50%), đúng căn cứ từ bài giảng (30%), diễn đạt rõ ràng (20%).</p>
   </section>
@@ -364,7 +370,7 @@ var ROUNDS={
       {id:"a8",zone:"NOX",text:"Không cháy nhưng thúc đẩy sự cháy của nhiên liệu dễ cháy khác"}
     ],
     goodText:"Đúng 8/8. Cặp dễ nhầm nhất là CO với NO — cả hai đều không màu, không mùi, không gây kích ứng; phân biệt bằng “không vị, cháy với ngọn lửa xanh lam” (CO) và “bị oxy hóa nhanh thành NO2” (NO).",
-    badHint:"Xem lại mục 3.1.3 và 3.2.2 — tính chất của CO, NO, NO2.",
+    badHint:"Ôn lại tính chất của carbon monoxid, nitrogen monoxid và nitrogen dioxid.",
     total:8
   },
   b:{
@@ -384,10 +390,51 @@ var ROUNDS={
       {id:"bx2",zone:null,text:"Nitrogen trioxid (N2O3)"}
     ],
     goodText:"Đúng 6/6. Học theo cặp “nồng độ – ý nghĩa”: CO 25/1000/1200 ppm; NO 25/100 ppm; NO2 3/20 ppm.",
-    badHint:"Xem lại mục 3.1.4.2 và 3.2.3.2 — liều độc và giới hạn tiếp xúc.",
+    badHint:"Ôn lại liều độc của carbon monoxid, nitrogen monoxid và nitrogen dioxid: giới hạn tiếp xúc nơi làm việc và nồng độ nguy hiểm ngay.",
     total:6
   }
 };
+
+/* ---------- Gợi ý ôn tập sau lần chấm đầu (không hiện đáp án mẫu) ---------- */
+var REMINDER_TT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+var HINTS_HD1 = {
+  a: {
+    a1: "Ôn lại tính chất của carbon monoxid: không màu, không mùi, không vị, không gây kích ứng.",
+    a2: "Ôn lại tính chất của carbon monoxid: hơi nhẹ hơn không khí, tan rất ít trong nước.",
+    a3: "Ôn lại tính chất của carbon monoxid: không bị hấp phụ bởi than hoạt.",
+    a4: "Ôn lại tính chất của nitrogen monoxid: không màu, không mùi, không gây kích ứng, ít tan trong nước.",
+    a5: "Ôn lại tính chất của nitrogen monoxid: bị oxy hóa nhanh trong không khí thành nitrogen dioxid.",
+    a6: "Ôn lại tính chất của nitrogen dioxid: màu nâu hơi đỏ, mùi hắc đặc trưng.",
+    a7: "Ôn lại tính chất của nitrogen dioxid: gây hoại tử, thấm qua phế nang, độc tính mạnh hơn nitrogen monoxid.",
+    a8: "Ôn lại tính chất chung của nitrogen oxyd: không cháy nhưng thúc đẩy sự cháy của nhiên liệu dễ cháy khác."
+  },
+  b: {
+    b1: "Ôn lại liều độc của carbon monoxid: nồng độ gây nhiều triệu chứng nặng dẫn đến tử vong.",
+    b2: "Ôn lại liều độc của carbon monoxid: nồng độ nguy hiểm ngay.",
+    b3: "Ôn lại liều độc của nitrogen monoxid: giới hạn tiếp xúc nơi làm việc.",
+    b4: "Ôn lại liều độc của nitrogen monoxid: nồng độ nguy hiểm ngay.",
+    b5: "Ôn lại liều độc của nitrogen dioxid: giới hạn tiếp xúc nơi làm việc.",
+    b6: "Ôn lại liều độc của nitrogen dioxid: nồng độ nguy hiểm ngay.",
+    bx1: "Ôn lại liều độc của carbon monoxid và nitrogen monoxid: so sánh giới hạn tiếp xúc nơi làm việc của hai chất khí này.",
+    bx2: "Ôn lại các chất khí trong nhóm nitrogen oxyd: nitrogen trioxid thuộc nhóm chung, không phải nitrogen monoxid hay nitrogen dioxid."
+  }
+};
+var HINTS_HD2 = {
+  1: "Ôn lại nguồn gốc của carbon monoxid: đốt cháy không hoàn toàn sinh ra khí CO, xâm nhập vào cơ thể qua đường hô hấp.",
+  2: "Ôn lại cơ chế gây độc của carbon monoxid: CO kết hợp với hemoglobin tạo HbCO bền.",
+  3: "Ôn lại cơ chế gây độc của carbon monoxid: máu mất khả năng vận chuyển oxy, mô bị thiếu oxy.",
+  4: "Ôn lại triệu chứng ngộ độc carbon monoxid: não và tim là cơ quan bị ảnh hưởng nghiêm trọng nhất.",
+  5: "Ôn lại điều trị ngộ độc carbon monoxid: đưa nạn nhân ra khỏi nơi nhiễm độc, cho thở oxy.",
+  6: "Ôn lại điều trị ngộ độc carbon monoxid: liệu pháp oxy cao áp khi ngộ độc nặng, thời gian bán hủy và thời điểm ngừng liệu pháp oxy."
+};
+function hintBoxHTML(hints){
+  if(!hints||!hints.length)return "";
+  var items=hints.map(function(h){return "<li>"+h+"</li>";}).join("");
+  return '<div class="hint-box"><p><strong>Gợi ý ôn tập</strong></p><ul>'+items+'</ul></div>';
+}
+function reminderHTML(){
+  return '<div class="retry-reminder"><p>'+REMINDER_TT+'</p></div>';
+}
 var hd1Correct={a:0,b:0};
 var hd1State={a:{attempts:0,retryUsed:false,done:false},b:{attempts:0,retryUsed:false,done:false}};
 var hd2Unlocked=false,hd3Unlocked=false;
@@ -404,7 +451,6 @@ function buildRound(key,keepAttempts){
   var cfg=ROUNDS[key];
   if(!keepAttempts){hd1State[key]={attempts:0,retryUsed:false,done:false};}
   $("reset-"+key).disabled=true;
-  $("restart-"+key).style.display="none";
   hideKey(key);
   var zonesEl=$("zones-"+key);zonesEl.innerHTML="";
   cfg.zones.forEach(function(z){
@@ -434,10 +480,9 @@ function showKey(key){
     var z="";cfg.zones.forEach(function(zz){if(zz.id===c.zone)z=zz.label;});
     return "<li>\u201c"+c.text+"\u201d \u2192 "+z+"</li>";
   }).join("");
-  var src=key==="a"?"M\u1ee5c 3.1.3 (T\u00ednh ch\u1ea5t c\u1ee7a CO) v\u00e0 3.2.2 (T\u00ednh ch\u1ea5t c\u1ee7a NOx).":"M\u1ee5c 3.1.4.2 v\u00e0 3.2.3.2 (Li\u1ec1u \u0111\u1ed9c).";
   var k=$("key-"+key);
   k.className="feedback show good";
-  k.innerHTML="<p><strong>\u0110\u00e1p \u00e1n \u0111\u00fang:</strong></p><ul>"+rows+"</ul><p>Ngu\u1ed3n: "+src+"</p>";
+  k.innerHTML="<p><strong>\u0110\u00e1p \u00e1n \u0111\u00fang:</strong></p><ul>"+rows+"</ul>";
 }
 function unlockHd2(){
   hd2Unlocked=true;
@@ -543,6 +588,7 @@ function checkRound(key){
   }
   st.attempts++;
   var correct=0;
+  var wrongIds=[];
   cfg.chips.forEach(function(c){
     var chip=$("chip-"+c.id);
     if(!chip)return;
@@ -551,8 +597,9 @@ function checkRound(key){
     if(c.zone&&zoneEl&&zoneEl.dataset.zone===c.zone){
       chip.classList.add("locked");chip.classList.remove("wrong");chip.draggable=false;
       correct++;
-    }else if(zoneEl){
-      chip.classList.add("wrong");
+    }else{
+      wrongIds.push(c.id);
+      if(zoneEl)chip.classList.add("wrong");
     }
   });
   hd1Correct[key]=correct;updateHd1Score();
@@ -563,12 +610,12 @@ function checkRound(key){
     hideKey(key);
     if(hd1State.a.done&&hd1State.b.done)unlockHd2();
   }else if(st.attempts===1){
-    showFeedback("fb-"+key,false,"<p>Đúng "+correct+"/"+cfg.total+" thẻ. Các thẻ đúng đã được khóa lại; các thẻ tô đỏ vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần). Gợi ý: "+cfg.badHint+"</p>");
+    var hints1=wrongIds.map(function(id){return HINTS_HD1[key][id];}).filter(Boolean);
+    showFeedback("fb-"+key,false,"<p>Đúng "+correct+"/"+cfg.total+" thẻ. Các thẻ đúng đã được khóa lại; các thẻ tô đỏ vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).</p>"+hintBoxHTML(hints1)+reminderHTML());
     $("reset-"+key).disabled=false;
   }else{
-    showFeedback("fb-"+key,false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correct+"/"+cfg.total+"). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại vòng này.</p>");
+    showFeedback("fb-"+key,false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correct+"/"+cfg.total+"). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ để ôn lại.</p>");
     showKey(key);
-    $("restart-"+key).style.display="";
     $("reset-"+key).disabled=true;
   }
   refreshZoneHints(key);
@@ -580,15 +627,10 @@ function retryRound(key){
   buildRound(key,true);
   $("reset-"+key).disabled=true;
 }
-function restartRound(key){
-  buildRound(key,false);
-}
 $("check-a").addEventListener("click",function(){checkRound("a");});
 $("check-b").addEventListener("click",function(){checkRound("b");});
 $("reset-a").addEventListener("click",function(){retryRound("a");});
 $("reset-b").addEventListener("click",function(){retryRound("b");});
-$("restart-a").addEventListener("click",function(){restartRound("a");});
-$("restart-b").addEventListener("click",function(){restartRound("b");});
 buildRound("a");buildRound("b");
 
 /* ================= HĐ2 ================= */
@@ -707,13 +749,14 @@ $("check-order").addEventListener("click",function(){
     $("diagram-box").classList.add("show");
     unlockHd3();
   }else if(hd2State.attempts===1){
-    showFeedback("fb-order",false,"<p>Đúng "+correctCount+"/6 vị trí. Các vị trí đúng đã được khóa lại; các vị trí tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần). Gợi ý: Xem lại mục 3.1.4.1 và 3.1.7 — cơ chế gây độc và điều trị ngộ độc CO.</p>");
+    var hints2=[];
+    orderState.forEach(function(posVal,idx){if(posVal!==idx+1&&hints2.indexOf(HINTS_HD2[posVal])===-1)hints2.push(HINTS_HD2[posVal]);});
+    showFeedback("fb-order",false,"<p>Đúng "+correctCount+"/6 vị trí. Các vị trí đúng đã được khóa lại; các vị trí tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).</p>"+hintBoxHTML(hints2)+reminderHTML());
     $("reset-order").disabled=false;
   }else{
-    showFeedback("fb-order",false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correctCount+"/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.</p>");
+    showFeedback("fb-order",false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correctCount+"/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ để ôn lại.</p>");
     buildDiagram();
     $("diagram-box").classList.add("show");
-    $("restart-order").style.display="";
     $("reset-order").disabled=true;
   }
 });
@@ -724,15 +767,6 @@ $("reset-order").addEventListener("click",function(){
   hideFeedback("fb-order");
   $("diagram-box").classList.remove("show");
   $("reset-order").disabled=true;
-  renderOrder();
-});
-$("restart-order").addEventListener("click",function(){
-  hd2State={attempts:0,retryUsed:false,done:false};
-  orderState=INITIAL_ORDER.slice();lockedPos={};
-  hideFeedback("fb-order");
-  $("diagram-box").classList.remove("show");
-  $("reset-order").disabled=true;
-  $("restart-order").style.display="none";
   renderOrder();
 });
 orderState=INITIAL_ORDER.slice();
@@ -790,7 +824,7 @@ var CASES=[
           "Bệnh nhân bị sốt cao do nhiễm trùng nên da đỏ."
         ],
         correct:0,
-        hint:"Gợi ý: nghĩ về phức hợp mà CO tạo ra khi kết hợp với hemoglobin và màu sắc của phức hợp đó (mục 3.1.5 — triệu chứng ngộ độc CO).",
+        hint:"Gợi ý: nghĩ về phức hợp mà CO tạo ra khi kết hợp với hemoglobin và màu sắc của phức hợp đó.",
         answer:"Than cháy trong phòng kín sinh khí CO; CO kết hợp hemoglobin tạo phức hợp carboxyhemoglobin (HbCO) vốn có bản chất quang học mang màu đỏ tươi, do đó máu và da có màu hồng rực, che lấp dấu hiệu tím tái thường gặp của chứng ngạt thiếu oxy."
       },
       {
@@ -803,7 +837,7 @@ var CASES=[
           "Thay máu hoặc truyền máu ngay."
         ],
         correct:0,
-        hint:"Gợi ý: HbCO 35% thuộc mức ngộ độc rất nặng (trên 25%) — đối chiếu ngưỡng chỉ định và tác dụng rút ngắn thời gian bán hủy của từng liệu pháp ở mục 3.1.7.",
+        hint:"Gợi ý: HbCO 35% thuộc mức ngộ độc rất nặng (trên 25%) — đối chiếu ngưỡng chỉ định và tác dụng rút ngắn thời gian bán hủy của từng liệu pháp.",
         answer:"Oxy cao áp (100% oxy, áp suất 2–3 atm): nồng độ 35% là ngộ độc rất nặng (HbCO trên 25%); oxy cao áp tạo áp lực lớn, cạnh tranh đẩy CO ra khỏi hemoglobin, rút ngắn mạnh mẽ thời gian bán hủy của CO từ 5–6 giờ xuống còn 20–30 phút, cứu mạng lưới thần kinh khỏi thoái hóa/hoại tử không hồi phục."
       },
       {
@@ -816,7 +850,7 @@ var CASES=[
           "Tiếp tục thở oxy cao áp đến khi HbCO về 0%."
         ],
         correct:0,
-        hint:"Gợi ý: xem lại ngưỡng HbCO để ngừng liệu pháp oxy và yêu cầu theo dõi tim mạch sau ngộ độc ở mục 3.1.7.",
+        hint:"Gợi ý: xem lại ngưỡng HbCO để ngừng liệu pháp oxy và yêu cầu theo dõi tim mạch sau ngộ độc.",
         answer:"Liệu pháp oxy dùng đến khi nồng độ HbCO giảm còn dưới 5%; theo dõi điện tâm đồ liên tục trong vài giờ sau khi ngộ độc; đắp ấm và để nạn nhân yên tĩnh; điều trị hôn mê hay co giật nếu có."
       }
     ]
@@ -836,7 +870,7 @@ var CASES=[
           "NO2 từ khói thải của xe cộ; 18 giờ là thời gian methemoglobin hình thành."
         ],
         correct:0,
-        hint:"Gợi ý: đối chiếu nguồn sinh khí trong kho ủ (mùi hắc, khói nâu nhạt) với diễn tiến hai giai đoạn của ngộ độc NO2 ở mục 3.2.4.",
+        hint:"Gợi ý: đối chiếu khí sinh ra trong kho ủ (mùi hắc, khói nâu nhạt) với diễn tiến hai giai đoạn của ngộ độc NO2.",
         answer:"Khí NO2 (mùi hắc, màu nâu nhạt, sinh ra từ sự lên men nitrit trong kho ủ); 18 giờ là giai đoạn tiềm ẩn (3–30 giờ) đặc trưng: tổn thương tế bào phế nang âm thầm diễn ra do gốc tự do và HNO3 trước khi bùng phát thành phù phổi cấp (ho khạc bọt hồng)."
       },
       {
@@ -849,7 +883,7 @@ var CASES=[
           "Nhiễm trùng phổi làm máu có màu chocolate."
         ],
         correct:0,
-        hint:"Gợi ý: nghĩ về tác dụng oxy hóa của NOx lên sắt trong hemoglobin (mục 3.2.4 — cơ chế gây độc của NOx).",
+        hint:"Gợi ý: nghĩ về tác dụng oxy hóa của NOx lên sắt trong hemoglobin.",
         answer:"NOx oxy hóa Fe2+ thành Fe3+, tạo thành methemoglobin (MetHb); MetHb làm mất khả năng gắn oxy và khiến máu có màu nâu tối/chocolate, gây da xanh tím."
       },
       {
@@ -862,7 +896,7 @@ var CASES=[
           "Cho uống nhiều nước hay sữa và theo dõi tại nhà."
         ],
         correct:0,
-        hint:"Gợi ý: bệnh nhân đang phù phổi cấp kèm MetHb cao — xem lại xử trí và thuốc giải độc đặc hiệu của ngộ độc NOx ở mục 3.2.5.",
+        hint:"Gợi ý: bệnh nhân đang phù phổi cấp kèm MetHb cao — xem lại xử trí và thuốc giải độc đặc hiệu của ngộ độc NOx.",
         answer:"Hỗ trợ hô hấp khẩn cấp (oxy 100%, cân nhắc nội khí quản); dùng corticoid điều trị phù phổi; thuốc giải độc: xanh methylen tiêm tĩnh mạch (1–2 mg/kg) do bệnh nhân có dấu hiệu thiếu oxy mô và MetHb cao."
       }
     ]
@@ -885,57 +919,83 @@ function renderCases(){
       html+='<p class="hint" role="status"></p>';
       html+='<label class="explain-label" for="ex-'+cs.id+'-'+di+'">Giải thích của bạn (1–2 câu):</label>';
       html+='<textarea id="ex-'+cs.id+'-'+di+'" placeholder="Viết căn cứ từ bài giảng cho lựa chọn của bạn…"></textarea>';
+      html+='<div class="btn-row"><button type="button" class="btn" data-check-dec="'+cs.id+'-'+di+'" disabled>Kiểm tra quyết định</button></div>';
+      html+='<p class="attempts"></p>';
       html+='<div class="answer-box"><p class="ab-label">Đáp án gợi ý</p><p>'+d.answer+'</p></div>';
       html+='</div>';
     });
     html+='<p class="case-status" id="status-'+cs.id+'" aria-live="polite">Đã đúng 0/3 quyết định</p>';
-    html+='<div class="btn-row"><button type="button" class="btn secondary" data-reset-case="'+cs.id+'">Làm lại ca này</button></div>';
     div.innerHTML=html;
     wrap.appendChild(div);
   });
 }
 renderCases();
 
+/* HĐ3 — mô hình 2 lần thử theo từng quyết định (theo mẫu HĐ3 Bài 5):
+   chọn phương án rồi bấm “Kiểm tra quyết định”. Lần sai 1: hiện gợi ý ôn
+   tập + nhắc làm lại, KHÔNG hiện đáp án mẫu. Lần sai 2: hiện đáp án mẫu,
+   khóa quyết định, không tính điểm, không thử lại. Chọn đúng (lần 1 hoặc
+   lần 2): hiện đáp án mẫu để đối chiếu và tính 1 điểm. Không có nút làm
+   lại ca — sau lần 2 thất bại hoạt động kết thúc ở quyết định đó. */
 $("cases").addEventListener("click",function(e){
   if(!hd3Unlocked)return;
-  var resetBtn=e.target.closest?e.target.closest("[data-reset-case]"):null;
-  if(resetBtn){
-    var cid=resetBtn.dataset.resetCase;
-    caseDone[cid]=0;
-    var caseEl=$(cid);
-    caseEl.querySelectorAll(".decision").forEach(function(dec){
-      dec.querySelectorAll(".opt").forEach(function(o){o.classList.remove("wrong","correct");o.disabled=false;});
-      dec.querySelector(".hint").className="hint";dec.querySelector(".hint").textContent="";
-      dec.querySelector(".answer-box").classList.remove("show");
-      dec.dataset.solved="";dec.dataset.fails="0";
-      var ta=dec.querySelector("textarea");if(ta)ta.value="";
-    });
-    $("status-"+cid).textContent="Đã đúng 0/3 quyết định";
+  var opt=e.target.closest?e.target.closest(".opt"):null;
+  if(opt&&!opt.disabled){
+    var decSel=opt.closest(".decision");
+    if(decSel.dataset.solved==="1")return;
+    decSel.querySelectorAll(".opt").forEach(function(o){o.classList.remove("selected");});
+    opt.classList.add("selected");
+    var checkBtn=decSel.querySelector("[data-check-dec]");
+    if(checkBtn)checkBtn.disabled=false;
     return;
   }
-  var opt=e.target.closest?e.target.closest(".opt"):null;
-  if(!opt||opt.disabled)return;
-  var dec=opt.closest(".decision");
+  var check=e.target.closest?e.target.closest("[data-check-dec]"):null;
+  if(!check||check.disabled)return;
+  var dec=check.closest(".decision");
   if(dec.dataset.solved==="1")return;
+  var sel=dec.querySelector(".opt.selected");
+  if(!sel)return;
   var cid=dec.dataset.case,di=parseInt(dec.dataset.dec,10);
   var cs=null;CASES.forEach(function(c){if(c.id===cid)cs=c;});
   var d=cs.decisions[di];
-  var chosen=parseInt(opt.dataset.opt,10);
+  var chosen=parseInt(sel.dataset.opt,10);
+  var attempts=parseInt(dec.dataset.attempts||"0",10)+1;
+  dec.dataset.attempts=String(attempts);
+  var attEl=dec.querySelector(".attempts");
+  attEl.textContent="Số lần thử quyết định này: "+attempts;
+  attEl.classList.add("show");
   if(chosen===d.correct){
-    opt.classList.add("correct");opt.classList.remove("wrong");
+    sel.classList.add("correct");sel.classList.remove("selected","wrong");
     dec.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});
     dec.dataset.solved="1";
     dec.querySelector(".answer-box").classList.add("show");
     dec.querySelector(".hint").className="hint";
+    dec.querySelectorAll(".retry-reminder").forEach(function(r){r.remove();});
+    check.disabled=true;
     caseDone[cid]++;
     $("status-"+cid).textContent="Đã đúng "+caseDone[cid]+"/3 quyết định";
   }else{
-    opt.classList.add("wrong");opt.disabled=true;
-    var fails=parseInt(dec.dataset.fails||"0",10)+1;
-    dec.dataset.fails=String(fails);
-    if(fails>=1){
+    sel.classList.add("wrong");sel.classList.remove("selected");sel.disabled=true;
+    if(attempts===1){
       var hint=dec.querySelector(".hint");
       hint.textContent=d.hint;hint.classList.add("show");
+      if(!dec.querySelector(".retry-reminder")){
+        var rem=document.createElement("div");
+        rem.className="retry-reminder";
+        rem.innerHTML="<p>"+REMINDER_TT+"</p>";
+        hint.parentNode.insertBefore(rem,hint.nextSibling);
+      }
+      check.disabled=true;
+    }else{
+      dec.querySelector(".answer-box").classList.add("show");
+      dec.querySelectorAll(".opt").forEach(function(o){
+        o.disabled=true;
+        if(parseInt(o.dataset.opt,10)===d.correct)o.classList.add("correct");
+      });
+      dec.dataset.solved="1";
+      dec.querySelector(".hint").className="hint";
+      dec.querySelectorAll(".retry-reminder").forEach(function(r){r.remove();});
+      check.disabled=true;
     }
   }
 });
